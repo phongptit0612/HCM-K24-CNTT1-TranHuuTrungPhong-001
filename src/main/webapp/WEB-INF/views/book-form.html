@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Cập nhật thông tin Sách</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .form-group { margin-bottom: 15px; }
+        label { display: block; font-weight: bold; margin-bottom: 5px; }
+        input[type="text"], input[type="number"], select { width: 300px; padding: 8px; box-sizing: border-box; }
+        .error { color: red; font-size: 0.9em; display: block; margin-top: 5px; }
+    </style>
+</head>
+<body>
+<h2 th:text="${book.id == null ? 'Thêm Mới Sách' : 'Chỉnh Sửa Sách'}"></h2>
+
+<form th:action="@{/books/save}" th:object="${book}" method="post">
+    <!-- Cực kỳ quan trọng: Giữ lại ID ẩn để xác định hành động Update -->
+    <input type="hidden" th:field="*{id}" />
+
+    <div class="form-group">
+        <label>Tiêu đề sách:</label>
+        <input type="text" th:field="*{title}" />
+        <span class="error" th:if="${#fields.hasErrors('title')}" th:errors="*{title}"></span>
+    </div>
+
+    <div class="form-group">
+        <label>Tác giả:</label>
+        <input type="text" th:field="*{author}" />
+        <span class="error" th:if="${#fields.hasErrors('author')}" th:errors="*{author}"></span>
+    </div>
+
+    <div class="form-group">
+        <label>Thể loại:</label>
+        <select th:field="*{genre}">
+            <option value="">-- Chọn thể loại --</option>
+            <option th:each="g : ${genres}" th:value="${g}" th:text="${g}"></option>
+        </select>
+        <span class="error" th:if="${#fields.hasErrors('genre')}" th:errors="*{genre}"></span>
+    </div>
+
+    <div class="form-group">
+        <label>Năm xuất bản:</label>
+        <input type="number" th:field="*{year}" />
+        <span class="error" th:if="${#fields.hasErrors('year')}" th:errors="*{year}"></span>
+    </div>
+
+    <div class="form-group">
+        <label>Số trang:</label>
+        <input type="number" th:field="*{pages}" />
+        <span class="error" th:if="${#fields.hasErrors('pages')}" th:errors="*{pages}"></span>
+    </div>
+
+    <div class="form-group">
+        <label>Nhà xuất bản (Không bắt buộc):</label>
+        <input type="text" th:field="*{publisher}" />
+        <span class="error" th:if="${#fields.hasErrors('publisher')}" th:errors="*{publisher}"></span>
+    </div>
+
+    <button type="submit" style="padding: 10px 20px; background: blue; color: white; border: none; cursor: pointer;">Lưu Thông Tin</button>
+    <a th:href="@{/books}" style="margin-left: 10px;">Quay lại danh sách</a>
+</form>
+</body>
+</html>
